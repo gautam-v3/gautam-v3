@@ -53,16 +53,6 @@ Simple task management application for organizing daily tasks.
 
 ---
 
-## Coding Profile
-
-<p>
-<a href="https://leetcode.com/u/Gautamv33/">
-<img src="https://img.shields.io/badge/LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=black"/>
-</a>
-</p>
-
----
-
 ## Connect
 
 <p>
