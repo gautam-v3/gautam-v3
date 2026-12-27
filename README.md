@@ -1,62 +1,56 @@
-# Gautam V
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" alt="Gautam V — Integrated M.Tech Software Engineering, VIT Vellore" width="100%">
+</picture>
 
-**Integrated M.Tech Software Engineering Student @ VIT Vellore**
+Integrated M.Tech Software Engineering student at VIT Vellore. I'm interested in backend development, data-driven applications and building secure software. Currently working on **NetWatch-AI** and strengthening my Java, DSA and SQL fundamentals.
 
-<p>
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3500&pause=1200&color=58A6FF&width=700&lines=Software+Engineering+Student;Learning+Java+%26+Data+Structures;Building+Full+Stack+Projects;Always+Learning+Something+New" alt="Typing Animation"/>
-</p>
+### Technologies
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java,python,postgres,flask,html,css,js,git&amp;theme=dark">
+  <img src="https://skillicons.dev/icons?i=java,python,postgres,flask,html,css,js,git&amp;theme=light" alt="Java, Python, PostgreSQL, Flask, HTML, CSS, JavaScript and Git" height="39">
+</picture>
 
-## About
+### Selected work
 
-I'm an Integrated M.Tech Software Engineering student at **VIT Vellore** with an interest in software development, problem solving, and backend technologies.
+<table>
+  <tr>
+    <td width="50%">
+      <strong><a href="https://github.com/gautam-v3/NetWatch-AI">NetWatch-AI</a></strong><br>
+      Internet performance monitoring and network analytics using RIPE Atlas data.<br>
+      <sub>Python · REST APIs · In development</sub>
+    </td>
+    <td width="50%">
+      <strong><a href="https://github.com/gautam-v3/FILE-ENCRYPTION-SYSTEM">File Encryption System</a></strong><br>
+      Secure file storage with hybrid encryption, authentication and access control.<br>
+      <sub>Flask · AES-GCM · RSA · SQLite</sub>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <strong><a href="https://github.com/gautam-v3/career-path-prediction-system">Career Path Prediction</a></strong><br>
+      Predictive analytics for career recommendations from academic and skill data.<br>
+      <sub>Python · Machine Learning · Jupyter</sub>
+    </td>
+    <td>
+      <strong>LeetCode / DSA</strong><br>
+      Regular algorithmic problem-solving in Java.<br>
+      <sub><a href="https://github.com/gautam-v3/Java_Practice_Problems">Public Java practice</a></sub>
+    </td>
+  </tr>
+</table>
 
-I'm currently strengthening my fundamentals in **Java**, **Data Structures & Algorithms**, and **Full Stack Development** by building practical projects and continuously improving my programming skills.
+### GitHub activity
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gautam-v3/gautam-v3/profile-assets/activity-dark.svg">
+  <img src="https://raw.githubusercontent.com/gautam-v3/gautam-v3/profile-assets/activity-light.svg" alt="GitHub contribution statistics and recent activity chart" width="100%">
+</picture>
 
-## Tech Stack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gautam-v3/gautam-v3/profile-assets/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/gautam-v3/gautam-v3/profile-assets/snake-light.svg" alt="Animated GitHub contribution snake" width="100%">
+</picture>
 
-<p>
-  <img src="https://skillicons.dev/icons?i=c,java,python,html,css,javascript,mysql,git,github,vscode" />
-</p>
-
----
-
-## Featured Projects
-
-### 🔹 File Encryption System
-Secure file encryption application built using Flask with AES and RSA encryption.
-
-### 🔹 Personal Portfolio
-Responsive portfolio website showcasing my projects and technical skills.
-
-### 🔹 Windows Style Calculator
-A Windows-inspired calculator built using HTML, CSS, and JavaScript.
-
-### 🔹 Career Path Prediction System
-Machine learning project for predicting suitable career paths.
-
-### 🔹 Smart To-Do List
-Simple task management application for organizing daily tasks.
-
----
-
-## Currently Learning
-
-- Java
-- Data Structures & Algorithms
-- JavaScript
-- SQL
-- Full Stack Development
-
----
-
-## Connect
-
-<p>
-<a href="mailto:gautamvenkatesan05@gmail.com">
-<img src="https://img.shields.io/badge/Gmail-EA4335?style=flat-square&logo=gmail&logoColor=white"/>
-</a>
-</p>
+[Portfolio](https://github.com/gautam-v3/Portfolio) &nbsp;·&nbsp; [Email](mailto:gautamvenkatesan05@gmail.com) &nbsp;·&nbsp; [Repositories](https://github.com/gautam-v3?tab=repositories)
