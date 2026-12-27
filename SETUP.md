@@ -1,0 +1,4 @@
+# Install
+Upload README.md and assets directly to the root of gautam-v3/gautam-v3, not the enclosing folder. Overwrite existing files. Keep the approved header.
+
+For hidden files, use Add file > Create new file and enter `.github/scripts/stats.py`, then paste the corresponding file contents and commit. Repeat for `.github/workflows/snake.yml` (edit existing file if present). In Settings > Actions > General ensure Actions are enabled and workflow permissions allow writes. In Actions select Refresh profile activity > Run workflow. Until it succeeds, local placeholders render instead of broken images. The workflow refreshes daily. If it fails, inspect its logs; the placeholders remain intact. Crop and portfolio cards link to filtered repository listings because exact repository names were not confirmed.
