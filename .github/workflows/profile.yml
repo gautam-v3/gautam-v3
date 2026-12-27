@@ -1,0 +1,94 @@
+name: Refresh profile activity
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile.yml']
+  schedule:
+    - cron: '17 1 * * *'
+permissions:
+  contents: write
+concurrency: profile-activity
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render local profile graphics
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, html, urllib.request, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import date, timedelta
+          A=Path('assets'); A.mkdir(exist_ok=True)
+          def txt(x,y,s,fs,c,w=400):
+              return f'<text x="{x}" y="{y}" font-family="Arial,sans-serif" font-size="{fs}" font-weight="{w}" fill="{c}">{html.escape(str(s))}</text>'
+          def save(name,w,h,body):
+              (A/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>',encoding='utf-8')
+          skills={'c':('C','c'),'java':('Java','java'),'python':('Python','python'),'javascript':('JavaScript','javascript'),'sql':('SQL',None),'html':('HTML','html5'),'css':('CSS','css3'),'flask':('Flask','flask'),'fastapi':('FastAPI','fastapi'),'rest-apis':('REST APIs',None),'postgresql':('PostgreSQL','postgresql'),'mysql':('MySQL','mysql'),'sqlite':('SQLite','sqlite'),'git':('Git','git'),'github':('GitHub','github'),'vs-code':('VS Code','vscode'),'figma':('Figma','figma'),'jmeter':('JMeter',None),'jira':('Jira','jira'),'staruml':('StarUML',None)}
+          ET.register_namespace('', 'http://www.w3.org/2000/svg')
+          def fetch(item):
+              key,(label,logo)=item
+              if not logo: return key,None
+              try:
+                  url=f'https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/{logo}/{logo}-original.svg'
+                  with urllib.request.urlopen(url,timeout=8) as r: root=ET.fromstring(r.read())
+                  for el in root.iter():
+                      for attr in list(el.attrib):
+                          if attr.lower().startswith('on') or (attr.endswith('href') and not el.attrib[attr].startswith('#')): del el.attrib[attr]
+                  root.set('x','8'); root.set('y','6'); root.set('width','20'); root.set('height','20')
+                  return key,ET.tostring(root,encoding='unicode')
+              except Exception as exc:
+                  print('Logo unavailable:',key,exc); return key,None
+          with ThreadPoolExecutor(max_workers=8) as pool: logos=dict(pool.map(fetch,skills.items()))
+          stats=None
+          try:
+              query='query($login:String!){user(login:$login){followers{totalCount} repositories(privacy:PUBLIC,ownerAffiliations:OWNER,first:1){totalCount} contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}'
+              req=urllib.request.Request('https://api.github.com/graphql',data=json.dumps({'query':query,'variables':{'login':os.environ['OWNER']}}).encode(),headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json','User-Agent':'profile-graphics'})
+              with urllib.request.urlopen(req,timeout=30) as r: payload=json.load(r)
+              if payload.get('errors'): raise RuntimeError(str(payload['errors']))
+              stats=payload['data']['user']
+          except Exception as exc: print('Stats unavailable:',exc)
+          for mode in ['light','dark']:
+              dark=mode=='dark'; bg='#242424' if dark else '#F6F6F3'; fg='#FFFFFF' if dark else '#171717'; muted='#C9C9C9' if dark else '#555555'; accent='#F5D328' if dark else '#765900'; border='#444444' if dark else '#D8D8D0'
+              for key,(label,logo) in skills.items():
+                  icon=logos.get(key); x=34 if icon else 14; w=x+len(label)*8+12
+                  body=f'<rect x="0.5" y="0.5" width="{w-1}" height="31" rx="6" fill="{bg}" stroke="{border}"/>'
+                  if icon: body+='<rect x="5" y="3" width="26" height="26" rx="5" fill="#FFFFFF"/>'+icon
+                  else: body+=f'<rect x="6" y="9" width="3" height="14" rx="1" fill="{accent}"/>'
+                  save(f'skill-{key}-{mode}.svg',w,32,body+txt(x,21,label,13,fg,700))
+              for i,label in enumerate(['TECH STACK','SELECTED WORK','GITHUB ACTIVITY'],1):
+                  save(f'section-{i}-{mode}.svg',840,38,txt(2,25,f'{i:02d}',17,accent,700)+txt(42,25,label,17,fg,700)+f'<path d="M240 20 H840" stroke="{border}"/>')
+              save(f'project-5-{mode}.svg',420,114,f'<rect x="1" y="1" width="418" height="112" rx="10" fill="{bg}" stroke="{border}"/><rect x="15" y="17" width="4" height="78" rx="2" fill="#F5D328"/>'+txt(30,30,'06 / WEB DEVELOPMENT',11,accent,700)+txt(30,59,'Portfolio',23,fg,700)+txt(30,83,'Personal developer website',15,muted)+txt(385,30,'↗',19,accent,700))
+              if stats:
+                  cal=stats['contributionsCollection']['contributionCalendar']; counts={date.fromisoformat(d['date']):d['contributionCount'] for w in cal['weeks'] for d in w['contributionDays']}; end=max(counts); days=[end-timedelta(days=30-i) for i in range(31)]; vals=[counts.get(d,0) for d in days]; ceiling=max(1,max(vals)); body=f'<rect width="840" height="224" rx="10" fill="{bg}"/>'
+                  for i,(name,val) in enumerate([('Contributions / past year',cal['totalContributions']),('Public repositories',stats['repositories']['totalCount']),('Followers',stats['followers']['totalCount'])]):
+                      x=22+i*280; body+=txt(x,43,val,30,accent,700)+txt(x,70,name,14,muted)
+                  body+=f'<path d="M22 90H818" stroke="{border}"/>'+txt(22,116,'Daily contributions · last 31 days',15,fg,700)
+                  for i,v in enumerate(vals):
+                      x=22+i*26.3; h=65*v/ceiling; body+=f'<rect x="{x:.1f}" y="{191-h:.1f}" width="18" height="{max(1,h):.1f}" rx="2" fill="{accent if v else border}"/>'
+                  body+=txt(22,211,days[0].strftime('%d %b'),12,muted)+txt(758,211,days[-1].strftime('%d %b'),12,muted)
+                  save(f'stats-{mode}.svg',840,224,body)
+              elif not (A/f'stats-{mode}.svg').exists():
+                  save(f'stats-{mode}.svg',840,70,f'<rect width="840" height="70" rx="10" fill="{bg}"/>'+txt(20,42,'Live activity is temporarily unavailable. See the contribution calendar below.',16,fg))
+          PY
+      - name: Generate contribution animation
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ github.token }}
+          outputs: |
+            assets/snake-light.svg?palette=github-light&color_snake=#171717&color_dots=#eeeeee,#fff2a0,#f5d328,#c39b00,#826400
+            assets/snake-dark.svg?palette=github-dark&color_snake=#ffffff&color_dots=#303030,#665719,#a58b20,#d9b824,#f5d328
+      - name: Save generated graphics
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets
+          git diff --cached --quiet || (git commit -m 'Refresh profile graphics' && git push origin HEAD:main)
